@@ -1,0 +1,359 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+
+<meta charset="UTF-8">
+
+<meta name="viewport"
+content="width=device-width, initial-scale=1.0">
+
+<title>Dashboard</title>
+
+<script src="https://cdn.tailwindcss.com"></script>
+
+<link rel="stylesheet"
+href="style.css">
+
+</head>
+
+<body>
+
+<header class="navbar">
+
+<div class="logo">
+JOB PORTAL
+</div>
+
+<nav class="nav-links">
+
+<a href="index.html">Home</a>
+
+<a href="savedjobs.html">Saved Jobs</a>
+
+<button id="themeToggle">
+🌙
+</button>
+
+</nav>
+
+</header>
+
+<section
+class="jobs-section"
+style="padding-top:150px;">
+
+<h2>User Dashboard</h2>
+
+<h3 id="welcomeUser"></h3>
+
+<div class="job-grid">
+
+<div class="job-card">
+
+<h3>👤 Profile</h3>
+
+<p>
+View your information
+</p>
+
+</div>
+
+<div 
+class="job-card" 
+onclick="location.href='savedjobs.html'">
+
+<h3>❤️ Saved Jobs</h3>
+
+<p>
+Manage saved jobs
+</p>
+
+<p><b id="savedJobsCount">0</b> Jobs Saved</p>
+
+</div>
+
+<div class="job-card">
+
+<h3>📝 My Posted Jobs</h3>
+
+<p>Jobs posted by you</p>
+
+<p><b id="myPostedJobsCount">0</b> Jobs Posted</p>
+
+<!-- JOB LIST INSIDE CARD -->
+<div id="myPostedJobsList" style="margin-top:10px;"></div>
+
+</div>
+
+<div
+class="job-card"
+onclick="location.href='resume.html'">
+
+<h3>📄 Resume</h3>
+
+<p>
+Upload and update resume
+</p>
+
+</div>
+
+<div
+class="job-card"
+onclick="location.href='postjob.html'">
+
+<h3>📝 Post Job</h3>
+
+<p>
+Post new job openings
+</p>
+
+</div>
+
+<div class="job-card">
+
+<h3>⚙ Settings</h3>
+
+<p>
+Manage preferences
+</p>
+
+</div>
+
+<div class="job-card">
+
+<h3>🚪 Logout</h3>
+
+<button
+id="logoutBtn"
+class="apply-btn">
+
+Logout
+
+</button>
+
+</div>
+
+<div id="authPopup" style="
+  display:none;
+  position:fixed;
+  top:0;
+  left:0;
+  width:100%;
+  height:100%;
+  background:rgba(0,0,0,0.7);
+  z-index:9999;
+  justify-content:center;
+  align-items:center;
+">
+
+  <div style="
+    background:#6b91b4;
+    color:#1a0b41;
+    padding:25px;
+    border-radius:10px;
+    width:320px;
+    text-align:center;
+  ">
+
+    <h3>⚠ Access Required</h3>
+
+    <p>You need to register first</p>
+    <button onclick="goToRegister()">Register</button>
+
+    <p style="margin-top:10px;">Already registered? Login here</p>
+    <button onclick="goToLogin()">Login</button>
+
+    <br><br>
+
+    <button onclick="closePopup()">Close</button>
+
+  </div>
+
+</div>
+
+</div>
+
+</section>
+
+<script>
+
+    function getUser() {
+  const user = sessionStorage.getItem("loggedInUser");
+  return user ? JSON.parse(user) : null;
+}
+
+// 🔐 CHECK AUTH ON LOAD (LIKE POSTJOB)
+window.addEventListener("load", () => {
+
+  const user = getUser();
+
+  if (!user) {
+    document.getElementById("authPopup").style.display = "flex";
+    document.getElementById("dashboardContent").style.display = "none";
+    return;
+  }
+
+  // hide popup
+  document.getElementById("authPopup").style.display = "none";
+
+  // show dashboard content
+  document.getElementById("dashboardContent").style.display = "block";
+
+  // welcome message
+  document.getElementById("welcomeUser").innerText =
+    "Welcome, " + user.name;
+
+});
+
+const user =
+JSON.parse(
+sessionStorage.getItem(
+"loggedInUser"
+)
+);
+
+if(user){
+
+document.getElementById(
+"welcomeUser"
+).innerText =
+"Welcome, " + user.name;
+
+}
+
+const logoutBtn =
+document.getElementById(
+"logoutBtn"
+);
+
+logoutBtn.addEventListener(
+"click",
+()=>{
+
+sessionStorage.clear();
+
+alert(
+"Logged Out Successfully"
+);
+
+window.location.href =
+"index.html";
+
+}
+);
+
+function updateCounts() {
+
+  let savedJobs = JSON.parse(localStorage.getItem("savedJobs")) || [];
+  document.getElementById("savedJobsCount").innerText = savedJobs.length;
+
+  let jobs = JSON.parse(localStorage.getItem("jobs")) || [];
+  document.getElementById("postedJobsCount").innerText = jobs.length;
+
+}
+
+window.addEventListener("load", updateCounts);
+window.addEventListener("storage", updateCounts);
+
+function updateCounts() {
+
+  let user = JSON.parse(sessionStorage.getItem("loggedInUser"));
+
+  let savedJobs = JSON.parse(localStorage.getItem("savedJobs")) || [];
+  document.getElementById("savedJobsCount").innerText = savedJobs.length;
+
+  let jobs = JSON.parse(localStorage.getItem("jobs")) || [];
+
+  // jobs posted by THIS user only
+  let myJobs = jobs.filter(job => job.postedBy === (user ? user.email : "admin"));
+
+  document.getElementById("myPostedJobsCount").innerText = myJobs.length;
+
+}
+
+window.addEventListener("load", updateCounts);
+window.addEventListener("storage", updateCounts);
+
+function loadMyPostedJobs() {
+
+  let user = JSON.parse(sessionStorage.getItem("loggedInUser"));
+  let jobs = JSON.parse(localStorage.getItem("postedJobs")) || [];
+
+  // only this user's jobs
+  let myJobs = jobs.filter(job => job.postedBy === user.email);
+
+  // update count
+  document.getElementById("myPostedJobsCount").innerText = myJobs.length;
+
+  let container = document.getElementById("myPostedJobsList");
+  container.innerHTML = "";
+
+  if (myJobs.length === 0) {
+    container.innerHTML = "<small>No jobs posted yet</small>";
+    return;
+  }
+
+  myJobs.forEach((job, index) => {
+
+    container.innerHTML += `
+      <div style="margin-top:8px; padding:8px; background:#111; border-radius:8px;">
+
+        <strong>${job.title}</strong><br>
+        <small>${job.company} - ${job.location}</small>
+
+        <br>
+
+        <button onclick="deleteMyJob(${index})" style="margin-top:5px;">
+          🗑 Delete
+        </button>
+
+      </div>
+    `;
+  });
+
+}
+
+function deleteMyJob(index) {
+
+  let user = JSON.parse(sessionStorage.getItem("loggedInUser"));
+  let jobs = JSON.parse(localStorage.getItem("postedJobs")) || [];
+
+  // separate jobs
+  let myJobs = jobs.filter(job => job.postedBy === user.email);
+  let otherJobs = jobs.filter(job => job.postedBy !== user.email);
+
+  // remove from my jobs
+  myJobs.splice(index, 1);
+
+  // merge back
+  let updatedJobs = [...otherJobs, ...myJobs];
+
+  localStorage.setItem("postedJobs", JSON.stringify(updatedJobs));
+
+  loadMyPostedJobs();
+}
+
+function closePopup() {
+  document.getElementById("authPopup").style.display = "none";
+
+  setTimeout(() => {
+    window.location.href = "index.html";
+  }, 300);
+}
+
+function goToLogin() {
+  window.location.href = "login.html";
+}
+
+function goToRegister() {
+  window.location.href = "registration.html";
+}
+
+</script>
+
+<script src="script.js"></script>
+
+</body>
+
+</html>

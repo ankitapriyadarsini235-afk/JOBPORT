@@ -1,0 +1,114 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>My Posted Jobs</title>
+
+<script src="https://cdn.tailwindcss.com"></script>
+<link rel="stylesheet" href="style.css">
+</head>
+
+<body>
+
+<header class="navbar">
+  <div class="logo">JOB PORTAL</div>
+
+  <nav class="nav-links">
+    <a href="index.html">Home</a>
+    <a href="dashboard.html">Dashboard</a>
+  </nav>
+</header>
+
+<section class="jobs-section" style="padding-top:150px;">
+
+<h2 style="text-align:center;">📝 My Posted Jobs</h2>
+
+<div id="myJobsContainer" class="job-grid"></div>
+
+</section>
+
+<script>
+
+function getUser() {
+  const user = sessionStorage.getItem("loggedInUser");
+  return user ? JSON.parse(user) : null;
+}
+
+window.addEventListener("load", () => {
+
+  const user = getUser();
+  const container = document.getElementById("myJobsContainer");
+
+  // 🔐 LOGIN CHECK
+  if (!user) {
+    container.innerHTML = `
+      <div style="text-align:center; margin-top:40px;">
+        <h3>Please login to view your posted jobs</h3>
+      </div>
+    `;
+    return;
+  }
+
+  let jobs = JSON.parse(localStorage.getItem("postedJobs")) || [];
+
+  let myJobs = jobs.filter(job => job.postedBy === user.email);
+
+  // ❌ NO JOBS CASE
+  if (myJobs.length === 0) {
+    container.innerHTML = `
+      <div style="text-align:center; margin-top:40px;">
+        <h3>No jobs posted by you</h3>
+      </div>
+    `;
+    return;
+  }
+
+  container.innerHTML = "";
+
+  myJobs.forEach((job, index) => {
+
+    container.innerHTML += `
+      <div class="job-card">
+
+        <h3>${job.title}</h3>
+        <p><b>${job.company}</b></p>
+        <p>${job.location}</p>
+        <p>${job.salary}</p>
+
+        <button onclick="deleteJob(${index})" class="save-btn">
+          🗑 Delete
+        </button>
+
+      </div>
+    `;
+  });
+
+});
+
+// 🗑 DELETE JOB
+function deleteJob(index) {
+
+  const user = getUser();
+
+  let jobs = JSON.parse(localStorage.getItem("postedJobs")) || [];
+
+  let myJobs = jobs.filter(job => job.postedBy === user.email);
+  let otherJobs = jobs.filter(job => job.postedBy !== user.email);
+
+  myJobs.splice(index, 1);
+
+  let updatedJobs = [...otherJobs, ...myJobs];
+
+  localStorage.setItem("postedJobs", JSON.stringify(updatedJobs));
+
+  location.reload();
+}
+
+</script>
+
+<script src="script.js"></script>
+
+</body>
+</html>

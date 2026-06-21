@@ -1,0 +1,289 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+
+<meta charset="UTF-8">
+<meta name="viewport"
+content="width=device-width, initial-scale=1.0">
+
+<title>Admin Panel</title>
+
+<script src="https://cdn.tailwindcss.com"></script>
+
+<link rel="stylesheet"
+href="style.css">
+
+</head>
+
+<body>
+
+<header class="navbar">
+
+<div class="logo">
+ADMIN PANEL
+</div>
+
+<nav class="nav-links">
+
+<a href="index.html">Home</a>
+
+<a href="dashboard.html">Dashboard</a>
+
+<button id="themeToggle">
+🌙
+</button>
+
+</nav>
+
+</header>
+
+<section
+class="jobs-section"
+style="padding-top:150px;">
+
+<h2>Admin Dashboard</h2>
+
+<div class="job-grid">
+
+<div class="job-card">
+
+<h3>Total Users</h3>
+
+<p id="userCount">0</p>
+
+</div>
+
+<div class="job-card">
+
+<h3>Total Saved Jobs</h3>
+
+<p id="savedCount">0</p>
+
+</div>
+
+<div class="job-card">
+
+<h3>Total Posted Jobs</h3>
+
+<p id="postedCount">0</p>
+
+</div>
+
+</div>
+
+<h2 style="margin-top:60px;">
+Posted Jobs
+</h2>
+
+<h2 style="margin-top:60px;">
+Registered Users
+</h2>
+
+<div
+id="usersContainer"
+class="saved-jobs-grid">
+
+</div>
+
+<div
+id="adminPostedJobs"
+class="saved-jobs-grid">
+
+</div>
+
+<h2 style="margin-top:50px;">
+Uploaded Resume
+</h2>
+
+<div class="job-card">
+
+<p id="resumeName">
+
+No Resume Uploaded
+
+</p>
+
+</div>
+
+<button
+class="apply-btn"
+onclick="adminLogout()">
+
+Logout
+
+</button>
+
+</section>
+
+<script>
+
+    if(
+sessionStorage.getItem(
+"adminLoggedIn"
+)!=="true"
+){
+
+alert(
+"Please Login As Admin First"
+);
+
+window.location.href =
+"adminlogin.html";
+
+}
+
+document.getElementById(
+"userCount"
+).textContent =
+
+localStorage.getItem(
+"registeredUsers"
+)
+
+?
+
+JSON.parse(
+localStorage.getItem(
+"registeredUsers"
+)
+).length
+
+: 0;
+
+document.getElementById(
+"savedCount"
+).textContent =
+
+localStorage.getItem(
+"savedJobs"
+)
+
+?
+
+JSON.parse(
+localStorage.getItem(
+"savedJobs"
+)
+).length
+
+: 0;
+
+const postedJobs =
+JSON.parse(
+localStorage.getItem(
+"postedJobs"
+)
+) || [];
+
+document.getElementById(
+"postedCount"
+).textContent =
+postedJobs.length;
+
+const container =
+document.getElementById(
+"adminPostedJobs"
+);
+
+if(postedJobs.length===0){
+
+container.innerHTML =
+
+"<div class='job-card'>No Posted Jobs Yet</div>";
+
+}
+
+else{
+
+postedJobs.forEach(job=>{
+
+container.innerHTML += `
+
+<div class="job-card">
+
+<h3>${job.title}</h3>
+
+<p>${job.company}</p>
+
+<p>${job.location}</p>
+
+<p>${job.salary}</p>
+
+</div>
+
+`;
+
+});
+
+}
+
+const resume =
+localStorage.getItem(
+"resumeName"
+);
+
+if(resume){
+
+document.getElementById(
+"resumeName"
+).textContent = resume;
+
+}
+
+function adminLogout(){
+
+alert(
+"Admin Logged Out"
+);
+
+window.location.href =
+"index.html";
+
+}
+
+const users =
+JSON.parse(
+localStorage.getItem(
+"registeredUsers"
+)) || [];
+
+const usersContainer =
+document.getElementById(
+"usersContainer"
+);
+
+if(users.length===0){
+
+usersContainer.innerHTML =
+"<div class='job-card'>No Users Registered</div>";
+
+}
+
+else{
+
+users.forEach(user=>{
+
+usersContainer.innerHTML += `
+
+<div class="job-card">
+
+<h3>${user.name}</h3>
+
+<p>${user.email}</p>
+
+</div>
+
+`;
+
+});
+
+}
+
+</script>
+
+<script src="script.js"></script>
+
+</body>
+
+</html>

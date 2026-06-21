@@ -1,0 +1,171 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Post Job</title>
+
+<script src="https://cdn.tailwindcss.com"></script>
+<link rel="stylesheet" href="style.css">
+</head>
+
+<body>
+
+<header class="navbar">
+  <div class="logo">JOB PORTAL</div>
+
+  <nav class="nav-links">
+    <a href="index.html">Home</a>
+    <a href="dashboard.html">Dashboard</a>
+    <button id="themeToggle">🌙</button>
+  </nav>
+</header>
+
+<section class="jobs-section" style="padding-top:150px;">
+
+<h2>Post A New Job</h2>
+
+<!-- JOB FORM -->
+<div class="resume-box">
+
+<form id="postJobForm">
+
+<input type="text" id="jobTitle" placeholder="Job Title" required><br><br>
+<input type="text" id="company" placeholder="Company Name" required><br><br>
+<input type="text" id="location" placeholder="Location" required><br><br>
+<input type="text" id="salary" placeholder="Salary" required><br><br>
+
+<textarea id="description" placeholder="Job Description" rows="5" required></textarea>
+
+<br><br>
+
+<button type="submit">Post Job</button>
+
+</form>
+
+</div>
+
+</section>
+
+<!-- POPUP -->
+<div id="authPopup" style="
+  display:none;
+  position:fixed;
+  top:0;
+  left:0;
+  width:100%;
+  height:100%;
+  background:rgba(0,0,0,0.7);
+  z-index:9999;
+  justify-content:center;
+  align-items:center;
+">
+
+  <div style="
+  background:#90b3d4;
+  color:#200747d8;
+  padding:25px;
+  border-radius:10px;
+  width:320px;
+  text-align:center;
+  box-shadow:0 0 20px rgba(0,0,0,0.3);
+  display:flex;
+  flex-direction:column;
+  gap:10px;
+">
+
+  <h3 style="margin:0;">⚠ Access Required</h3>
+
+  <p style="margin:0;">You need to register first</p>
+
+  <button onclick="goToRegister()">Register</button>
+
+  <p style="margin:0;">Already registered? Login here</p>
+
+  <button onclick="goToLogin()">Login</button>
+
+  <button onclick="closePopup()">Close</button>
+
+</div>
+
+</div>
+
+<!-- SCRIPT -->
+<script>
+
+function getUser() {
+  const user = sessionStorage.getItem("loggedInUser");
+  return user ? JSON.parse(user) : null;
+}
+
+// 🔐 PAGE LOAD CHECK
+window.addEventListener("load", () => {
+
+  const user = getUser();
+
+  if (!user) {
+    document.getElementById("authPopup").style.display = "flex";
+    document.getElementById("postJobForm").style.display = "none";
+  } else {
+    document.getElementById("authPopup").style.display = "none";
+    document.getElementById("postJobForm").style.display = "block";
+  }
+
+});
+
+// 📝 POST JOB
+document.getElementById("postJobForm").addEventListener("submit", (e) => {
+
+  e.preventDefault();
+
+  const user = getUser();
+
+  if (!user) {
+    document.getElementById("authPopup").style.display = "flex";
+    return;
+  }
+
+  const job = {
+    title: document.getElementById("jobTitle").value,
+    company: document.getElementById("company").value,
+    location: document.getElementById("location").value,
+    salary: document.getElementById("salary").value,
+    description: document.getElementById("description").value,
+    postedBy: user.email
+  };
+
+  let postedJobs = JSON.parse(localStorage.getItem("postedJobs")) || [];
+  postedJobs.push(job);
+
+  localStorage.setItem("postedJobs", JSON.stringify(postedJobs));
+
+  alert("Job Posted Successfully ✅");
+
+  document.getElementById("postJobForm").reset();
+
+});
+
+// 🔘 POPUP FUNCTIONS
+function closePopup() {
+  document.getElementById("authPopup").style.display = "none";
+
+  setTimeout(() => {
+    window.location.href = "index.html";
+  }, 300);
+}
+
+function goToLogin() {
+  window.location.href = "login.html";
+}
+
+function goToRegister() {
+  window.location.href = "registration.html";
+}
+
+</script>
+
+<script src="script.js"></script>
+
+</body>
+</html>

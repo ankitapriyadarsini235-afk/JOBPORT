@@ -1,0 +1,1231 @@
+/* =========================
+   GOOGLE FONT
+========================= */
+
+@import url('https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700;800&display=swap');
+
+
+/* =========================
+   RESET
+========================= */
+
+*{
+    margin:0;
+    padding:0;
+    box-sizing:border-box;
+    font-family:'Poppins',sans-serif;
+    scroll-behavior:smooth;
+}
+
+
+/* =========================
+   BODY
+========================= */
+
+body{
+    background:#f5f7fa;
+    color:#222;
+    overflow-x:hidden;
+    transition:.4s;
+}
+
+
+/* =========================
+   DARK MODE
+========================= */
+
+body.dark{
+    background:#0f172a;
+    color:white;
+}
+
+.dark-mode .resume-box{
+
+    background:#1f2937;
+
+    color:white;
+
+    box-shadow:
+    0 0 15px rgba(59,130,246,0.3);
+
+}
+
+.dark-mode input{
+
+    background:#374151;
+
+    color:white;
+
+    border:1px solid #4b5563;
+
+}
+
+.dark-mode h2,
+.dark-mode p,
+.dark-mode label{
+
+    color:white;
+
+}
+
+
+/* =========================
+   NAVBAR
+========================= */
+
+.navbar{
+    position:fixed;
+    top:0;
+    left:0;
+    width:100%;
+
+    display:flex;
+    justify-content:space-between;
+    align-items:center;
+
+    padding:20px 50px;
+
+    z-index:1000;
+
+    background:rgba(255,255,255,0.15);
+
+    backdrop-filter:blur(15px);
+
+    border-bottom:1px solid rgba(255,255,255,0.2);
+}
+
+
+.logo{
+
+    font-size: 2rem;
+
+    font-weight: 700;
+
+    color: white;
+
+    text-shadow: 0 0 10px rgba(255,255,255,0.5);
+
+}
+
+.dark-mode .logo{
+    color: white;
+}
+
+
+.nav-links{
+    display:flex;
+    align-items:center;
+    gap:20px;
+}
+
+
+.nav-links a{
+
+    color: #ffffff;
+
+    text-decoration: none;
+
+    font-size: 16px;
+
+    font-weight: 500;
+
+    transition: 0.3s ease;
+
+}
+
+.nav-links a:hover{
+
+    color:#38bdf8;
+
+    transform:translateY(-3px);
+
+    text-shadow:
+    0 0 10px #38bdf8,
+    0 0 20px #38bdf8,
+    0 0 40px #38bdf8;
+
+}
+
+
+#themeToggle{
+    border:none;
+    padding:10px 15px;
+    border-radius:50px;
+    cursor:pointer;
+    font-size:18px;
+}
+
+
+/* =========================
+ HERO SECTION
+========================= */
+
+.hero{
+    min-height:100vh;
+    background:
+    linear-gradient(
+    rgba(0,0,0,.55),
+    rgba(0,0,0,.55)
+    ),
+   url("images/webbg.jpg");
+
+   background-size:cover;
+   background-position:center;
+   display:flex;
+   justify-content:space-around;
+   align-items:center;
+    position:relative;
+    color:white;
+    padding:120px 50px;
+
+}
+.hero-content{
+
+    max-width:600px;
+
+}
+.hero-content h1{
+
+    font-size:4rem;
+
+    margin-bottom:20px;
+
+}
+.hero-content p{
+
+    font-size:1.2rem;
+
+    margin-bottom:30px;
+
+}
+.hero-buttons{
+
+    display:flex;
+
+    gap:20px;
+
+}
+
+
+/* =========================
+   BUTTONS
+========================= */
+
+.primary-btn,
+.secondary-btn{
+
+    border:none;
+
+    cursor:pointer;
+
+    padding:14px 30px;
+
+    border-radius:50px;
+
+    font-weight:600;
+
+    transition:.4s;
+}
+
+
+.primary-btn{
+
+    background:#2563eb;
+
+    color:white;
+}
+
+
+.secondary-btn{
+
+    background:white;
+
+    color:black;
+}
+
+
+.primary-btn:hover,
+.secondary-btn:hover{
+
+    transform:
+    translateY(-5px)
+    scale(1.08);
+
+    box-shadow:
+    0 0 15px #3b82f6,
+    0 0 30px #3b82f6,
+    0 0 60px #3b82f6;
+
+}
+
+
+/* =========================
+   HERO CARD
+========================= */
+
+.hero-card{
+
+    background:
+    rgba(255,255,255,0.12);
+
+    backdrop-filter:blur(15px);
+
+    padding:30px;
+
+    border-radius:25px;
+
+    min-width:250px;
+
+    border:
+    1px solid rgba(255,255,255,.2);
+
+    animation:
+    float 4s infinite ease-in-out;
+}
+
+
+.hero-card h3{
+    margin-bottom:15px;
+}
+
+
+/* =========================
+   FLOAT ANIMATION
+========================= */
+
+@keyframes float{
+
+    0%{
+        transform:translateY(0);
+    }
+
+    50%{
+        transform:translateY(-20px);
+    }
+
+    100%{
+        transform:translateY(0);
+    }
+
+}
+
+/* =========================
+   SEARCH SECTION
+========================= */
+
+.search-section{
+
+    padding:100px 50px;
+
+    text-align:center;
+
+}
+
+
+.search-section h2{
+
+    font-size:2.5rem;
+
+    margin-bottom:30px;
+
+}
+
+
+.search-box{
+
+    display:flex;
+
+    justify-content:center;
+
+    gap:15px;
+
+    flex-wrap:wrap;
+
+}
+
+
+.search-box input{
+
+    width:350px;
+
+    max-width:90%;
+
+    padding:15px;
+
+    border:none;
+
+    outline:none;
+
+    border-radius:50px;
+
+    box-shadow:0 5px 15px rgba(0,0,0,.15);
+
+}
+
+
+.search-box button{
+
+    padding:15px 25px;
+
+    border:none;
+
+    border-radius:50px;
+
+    cursor:pointer;
+
+    background:#2563eb;
+
+    color:white;
+
+    font-weight:600;
+
+    transition:.3s;
+
+}
+
+
+.search-box button:hover{
+
+    transform:translateY(-5px);
+
+    box-shadow:
+    0 0 15px #2563eb,
+    0 0 30px #2563eb,
+    0 0 60px #2563eb;
+
+}
+
+
+/* =========================
+   CATEGORIES SECTION
+========================= */
+
+.categories-section{
+
+    padding:80px 50px;
+
+    text-align:center;
+
+}
+
+
+.categories-section h2{
+
+    font-size:2.5rem;
+
+    margin-bottom:40px;
+
+}
+
+
+.category-grid{
+
+    display:grid;
+
+    grid-template-columns:
+    repeat(auto-fit,minmax(220px,1fr));
+
+    gap:25px;
+
+}
+
+
+.category-card{
+
+    text-decoration:none;
+    
+    color:inherit;
+
+    background:white;
+
+    padding:35px;
+
+    border-radius:25px;
+
+    cursor:pointer;
+
+    transition:.4s;
+
+    box-shadow:0 10px 25px rgba(0,0,0,.08);
+
+    font-size:1.2rem;
+
+}
+
+
+.category-card:hover{
+
+    box-shadow:
+    0 0 20px #60a5fa,
+    0 0 40px #60a5fa,
+    0 0 80px #60a5fa;
+
+}
+
+
+body.dark .category-card{
+
+    background:#1e293b;
+
+}
+
+
+/* =========================
+   JOBS SECTION
+========================= */
+
+.jobs-section{
+
+    padding:100px 50px;
+
+    text-align:center;
+
+}
+
+
+.jobs-section h2{
+
+    font-size:2.5rem;
+
+    margin-bottom:40px;
+
+}
+
+
+.job-grid{
+
+    display:grid;
+
+    grid-template-columns:
+    repeat(auto-fit,minmax(280px,1fr));
+
+    gap:30px;
+
+}
+
+
+/* =========================
+   3D JOB CARD
+========================= */
+
+.job-card{
+
+    background:white;
+
+    padding:30px;
+
+    border-radius:25px;
+
+    box-shadow:
+    0 10px 25px rgba(0,0,0,.08);
+
+    transition:.5s;
+
+    transform-style:preserve-3d;
+
+    cursor:pointer;
+
+}
+
+
+.job-card:hover{
+
+    transform:translateY(-10px);
+
+    box-shadow:
+    0 0 20px #60a5fa,
+    0 0 40px #60a5fa,
+    0 0 80px #60a5fa;
+
+}
+
+
+body.dark .job-card{
+
+    background:#1e293b;
+
+}
+
+
+/* =========================
+   JOB CARD CONTENT
+========================= */
+
+.job-card h3{
+
+    margin-bottom:15px;
+
+}
+
+
+.job-card p{
+
+    margin-bottom:10px;
+
+}
+
+
+/* =========================
+   APPLY BUTTON
+========================= */
+
+.apply-btn{
+
+    margin-top:15px;
+
+    width:100%;
+
+    padding:12px;
+
+    border:none;
+
+    border-radius:50px;
+
+    cursor:pointer;
+
+    background:#2563eb;
+
+    color:white;
+
+    font-weight:600;
+
+    transition:.3s;
+
+}
+
+
+.apply-btn:hover{
+
+    transform:translateY(-4px);
+
+    box-shadow:
+    0 0 15px #2563eb,
+    0 0 30px #2563eb,
+    0 0 60px #2563eb;
+
+}
+
+
+/* =========================
+   SAVE BUTTON
+========================= */
+
+.save-btn{
+
+    margin-top:10px;
+
+    width:100%;
+
+    padding:12px;
+
+    border:none;
+
+    border-radius:50px;
+
+    cursor:pointer;
+
+    background:#f43f5e;
+
+    color:white;
+
+    font-weight:600;
+
+    transition:.3s;
+
+}
+
+
+.save-btn:hover{
+
+    transform:translateY(-4px);
+
+    box-shadow:
+    0 0 15px #f43f5e,
+    0 0 30px #f43f5e,
+    0 0 60px #f43f5e;
+
+}
+
+/* =========================
+   RESUME SECTION
+========================= */
+
+.resume-section{
+
+    padding:100px 50px;
+
+    text-align:center;
+
+}
+
+.resume-section h2{
+
+    font-size:2.5rem;
+
+    margin-bottom:30px;
+
+}
+
+.resume-box{
+
+    max-width:600px;
+
+    margin:auto;
+
+    padding:40px;
+
+    border-radius:25px;
+
+    background:white;
+
+    box-shadow:0 10px 25px rgba(0,0,0,.08);
+
+}
+
+body.dark .resume-box{
+
+    background:#1e293b;
+
+}
+
+.resume-box input{
+
+    width:100%;
+
+    padding:15px;
+
+    margin-bottom:20px;
+
+    border-radius:15px;
+
+}
+
+.resume-box button{
+
+    padding:15px 30px;
+
+    border:none;
+
+    border-radius:50px;
+
+    background:#2563eb;
+
+    color:white;
+
+    cursor:pointer;
+
+    font-weight:600;
+
+}
+
+
+/* =========================
+   ABOUT SECTION
+========================= */
+
+.about-section{
+
+    padding:100px 50px;
+
+    text-align:center;
+
+}
+
+.about-section h2{
+
+    font-size:2.5rem;
+
+    margin-bottom:25px;
+
+}
+
+.about-section p{
+
+    max-width:900px;
+
+    margin:auto;
+
+    line-height:1.8;
+
+    font-size:1.1rem;
+
+}
+
+
+/* =========================
+   CONTACT SECTION
+========================= */
+
+.contact-section{
+
+    padding:100px 50px;
+
+    text-align:center;
+
+}
+
+.contact-section h2{
+
+    font-size:2.5rem;
+
+    margin-bottom:30px;
+
+}
+
+.contact-form{
+
+    max-width:700px;
+
+    margin:auto;
+
+    display:flex;
+
+    flex-direction:column;
+
+    gap:20px;
+
+}
+
+.contact-form input,
+.contact-form textarea{
+
+    padding:15px;
+
+    border-radius:15px;
+
+    border:none;
+
+    outline:none;
+
+    box-shadow:0 5px 15px rgba(0,0,0,.08);
+
+}
+
+.contact-form button{
+
+    padding:15px;
+
+    border:none;
+
+    border-radius:50px;
+
+    background:#2563eb;
+
+    color:white;
+
+    cursor:pointer;
+
+    font-weight:600;
+
+}
+
+
+/* =========================
+   FOOTER
+========================= */
+
+footer{
+
+    text-align:center;
+
+    padding:40px 20px;
+
+    background:#111827;
+
+    color:white;
+
+}
+
+footer h3{
+
+    margin-bottom:10px;
+
+}
+
+
+/* =========================
+   DARK MODE IMPROVEMENTS
+========================= */
+
+body.dark .search-box input,
+body.dark .contact-form input,
+body.dark .contact-form textarea{
+
+    background:#334155;
+
+    color:white;
+
+}
+
+body.dark footer{
+
+    background:#020617;
+
+}
+
+
+/* =========================
+   RESPONSIVE DESIGN
+========================= */
+
+@media(max-width:768px){
+
+    .navbar{
+
+        flex-direction:column;
+
+        gap:15px;
+
+        padding:15px;
+
+    }
+
+    .nav-links{
+
+        flex-wrap:wrap;
+
+        justify-content:center;
+
+    }
+
+    .hero{
+
+        flex-direction:column;
+
+        text-align:center;
+
+        gap:40px;
+
+        padding-top:150px;
+
+    }
+
+    .hero-content h1{
+
+        font-size:2.5rem;
+
+    }
+
+    .hero-buttons{
+
+        justify-content:center;
+
+        flex-wrap:wrap;
+
+    }
+
+    .search-box{
+
+        flex-direction:column;
+
+        align-items:center;
+
+    }
+
+    .job-grid{
+
+        grid-template-columns:1fr;
+
+    }
+
+    .category-grid{
+
+        grid-template-columns:1fr;
+
+    }
+
+}
+
+/* =========================
+
+   ULTRA PREMIUM CURSOR
+
+========================= */
+
+button:hover,
+.category-card:hover,
+.nav-links a:hover{
+
+    cursor:pointer;
+
+}
+
+.resume-box button:hover{
+
+    transform:translateY(-5px);
+
+    box-shadow:
+    0 0 15px #2563eb,
+    0 0 30px #2563eb,
+    0 0 60px #2563eb;
+
+}
+
+.delete-btn:hover{
+
+    box-shadow:
+    0 0 15px #ef4444,
+    0 0 30px #ef4444,
+    0 0 60px #ef4444;
+
+}
+
+.empty-card{
+
+    max-width:200px;
+
+    margin:0 auto;
+
+}
+
+/* =========================
+   SAVED JOBS GRID
+========================= */
+
+.saved-jobs-grid{
+
+    display:flex;
+
+    flex-wrap:wrap;
+
+    justify-content:center;
+
+    gap:30px;
+
+}
+
+.saved-jobs-grid .job-card{
+
+    width:320px;
+
+    max-width:320px;
+
+}
+
+/* =========================
+   DARK MODE
+========================= */
+
+.dark-mode{
+
+    background:#0f172a;
+
+    color:white;
+
+}
+
+.dark-mode .navbar{
+
+    background:#111827;
+
+}
+
+.dark-mode .job-card,
+.dark-mode .category-card,
+.dark-mode .resume-box{
+
+    background:#1e293b;
+
+    color:white;
+
+    border:1px solid #334155;
+
+}
+
+.dark-mode input,
+.dark-mode textarea,
+.dark-mode select{
+
+    background:#334155;
+
+    color:white;
+
+    border:1px solid #475569;
+
+}
+
+.dark-mode h1,
+.dark-mode h2,
+.dark-mode h3,
+.dark-mode p,
+.dark-mode label,
+.dark-mode a{
+
+    color:white;
+
+}
+
+.dark-mode .search-box input{
+
+    background:#334155;
+
+    color:white;
+
+}
+
+.dark-mode footer{
+
+    background:#111827;
+
+}
+
+textarea{
+
+    width:100%;
+
+    padding:12px;
+
+    border-radius:10px;
+
+    border:none;
+
+    outline:none;
+
+}
+
+textarea:focus{
+
+    box-shadow:
+    0 0 15px #3b82f6;
+
+}
+
+/* =========================
+   HERO BUTTONS
+========================= */
+
+.hero-buttons{
+    display:flex;
+    justify-content:center;
+    gap:30px;
+    flex-wrap:wrap;
+    margin-top:30px;
+}
+
+.hero-btn{
+
+    text-decoration:none;
+
+    background:linear-gradient(
+        45deg,
+        #2563eb,
+        #7c3aed
+    );
+
+    color:white;
+
+    padding:16px 30px;
+
+    border-radius:40px;
+
+    font-size:18px;
+
+    font-weight:bold;
+
+    transition:0.4s;
+
+    display:inline-block;
+}
+
+.hero-btn:hover{
+
+    transform:translateY(-5px);
+
+    box-shadow:
+        0 0 20px #2563eb,
+        0 0 40px #7c3aed,
+        0 0 80px #2563eb;
+}
+
+.explore-btn,
+.post-btn{
+
+    padding:15px 35px;
+
+    border-radius:50px;
+
+    text-decoration:none;
+
+    font-size:18px;
+
+    font-weight:bold;
+
+    transition:0.4s;
+
+}
+
+.post-btn{
+
+    background:linear-gradient(
+    45deg,
+    #7c3aed,
+    #2563eb
+    );
+
+    color:white;
+
+}
+
+.post-btn:hover{
+
+    transform:translateY(-5px);
+
+    box-shadow:
+    0 0 20px #7c3aed,
+    0 0 40px #7c3aed,
+    0 0 80px #7c3aed;
+
+}
+
+#authPopup button {
+  padding: 8px 12px;
+  cursor: pointer;
+}
+
+/* LIGHT MODE NAVBAR */
+
+body:not(.dark-mode) .navbar{
+
+    background: rgba(255,255,255,0.15);
+
+    backdrop-filter: blur(15px);
+
+}
+
+body:not(.dark-mode) .nav-links a{
+
+    color: #ffffff;
+
+}
+
+.dark-mode .navbar{
+
+    background: #111827;
+
+}
+
+.dark-mode .nav-links a{
+
+    color: white;
+
+}
+
+/* =========================
+   HERO IMAGE THEME OPACITY
+========================= */
+
+.dark-mode .hero{
+
+    background:
+    linear-gradient(
+    rgba(0,0,0,0.75),
+    rgba(0,0,0,0.75)
+    ),
+
+    url("images/webbg.jpg");
+
+    background-size: cover;
+    background-position: center;
+    background-repeat: no-repeat;
+
+}

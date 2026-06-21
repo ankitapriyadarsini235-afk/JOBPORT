@@ -1,0 +1,173 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+
+<meta charset="UTF-8">
+
+<meta name="viewport"
+content="width=device-width, initial-scale=1.0">
+
+<title>Register</title>
+
+<script src="https://cdn.tailwindcss.com"></script>
+
+<link rel="stylesheet"
+href="style.css">
+
+</head>
+
+<body>
+
+<header class="navbar">
+
+<div class="logo">
+
+JOB PORTAL
+
+</div>
+
+<nav class="nav-links">
+
+<a href="index.html">Home</a>
+
+<a href="login.html">Login</a>
+
+<button id="themeToggle">🌙</button>
+
+</nav>
+
+</header>
+
+<section
+class="resume-section"
+style="padding-top:150px;">
+
+<h2>Create Account</h2>
+
+<div class="resume-box">
+
+<form id="registerForm">
+
+<input
+type="text"
+id="name"
+placeholder="Full Name"
+required>
+
+<br><br>
+
+<input
+type="email"
+id="email"
+placeholder="Email"
+required>
+
+<br><br>
+
+<input
+type="tel"
+id="phone"
+placeholder="Phone Number"
+required>
+
+<br><br>
+
+<input
+type="password"
+id="password"
+placeholder="Password"
+required>
+
+<br><br>
+
+<input
+type="password"
+id="confirmPassword"
+placeholder="Confirm Password"
+required>
+
+<br><br>
+
+<button type="submit">
+
+Register
+
+</button>
+
+</form>
+
+</div>
+
+</section>
+
+<script>
+
+document
+.getElementById("registerForm")
+.addEventListener("submit", (e) => {
+
+    e.preventDefault();
+
+    const user = {
+
+        name:
+        document.getElementById("name").value,
+
+        email:
+        document.getElementById("email").value,
+
+        password:
+        document.getElementById("password").value
+
+    };
+
+    let users =
+    JSON.parse(
+    localStorage.getItem(
+    "registeredUsers"
+    )) || [];
+
+    const alreadyExists =
+    users.some(
+    u => u.email === user.email
+    );
+
+    if(alreadyExists){
+
+        alert(
+        "User already registered!"
+        );
+
+        return;
+
+    }
+
+    users.push(user);
+
+    localStorage.setItem(
+    "registeredUsers",
+    JSON.stringify(users)
+    );
+
+    sessionStorage.setItem(
+    "loggedInUser",
+    JSON.stringify(user)
+    );
+
+    alert(
+    "Registration Successful ✅"
+    );
+
+    window.location.href =
+    "index.html";
+
+});
+
+</script>
+
+<script src="script.js"></script>
+
+</body>
+
+</html>

@@ -1,0 +1,120 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+<title>Resume Upload</title>
+
+<script src="https://cdn.tailwindcss.com"></script>
+<link rel="stylesheet" href="style.css">
+</head>
+
+<body>
+
+<header class="navbar">
+
+<div class="logo">
+JOB PORTAL
+</div>
+
+<nav class="nav-links">
+
+<a href="index.html">Home</a>
+<a href="dashboard.html">Dashboard</a>
+
+<button id="themeToggle">
+🌙
+</button>
+
+</nav>
+
+</header>
+
+<section
+class="jobs-section"
+style="padding-top:150px;">
+
+<h2>Upload Your Resume</h2>
+
+<div class="resume-box">
+
+<input
+type="file"
+id="resumeFile"
+accept=".pdf,.doc,.docx">
+
+<br><br>
+
+<button
+id="uploadResumeBtn"
+class="apply-btn">
+
+Upload Resume
+
+</button>
+
+<p
+id="resumeStatus"
+style="margin-top:20px;">
+</p>
+
+</div>
+
+</section>
+
+<script>
+
+const uploadBtn =
+document.getElementById("uploadResumeBtn");
+
+if(uploadBtn){
+
+uploadBtn.addEventListener("click",()=>{
+
+    // upload code here
+
+});
+
+}
+
+uploadBtn.addEventListener(
+"click",
+()=>{
+
+const file =
+document.getElementById(
+"resumeFile"
+).files[0];
+
+if(!file){
+
+alert(
+"Please Select A Resume"
+);
+
+return;
+
+}
+
+localStorage.setItem(
+"resumeName",
+file.name
+);
+
+document.getElementById(
+"resumeStatus"
+).innerHTML =
+"✅ Resume Uploaded: "
++ file.name;
+
+});
+
+</script>
+
+<script src="script.js"></script>
+
+</body>
+
+</html>

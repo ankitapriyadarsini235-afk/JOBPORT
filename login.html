@@ -1,0 +1,169 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+
+<meta charset="UTF-8">
+
+<meta name="viewport"
+content="width=device-width, initial-scale=1.0">
+
+<title>Login</title>
+
+<script src="https://cdn.tailwindcss.com"></script>
+
+<link rel="stylesheet"
+href="style.css">
+
+</head>
+
+<body>
+
+<header class="navbar">
+
+<div class="logo">
+JOB PORTAL
+</div>
+
+<nav class="nav-links">
+
+<a href="index.html">Home</a>
+
+<a href="registration.html">Register</a>
+
+<button id="themeToggle">🌙</button>
+
+</nav>
+
+</header>
+
+<section
+class="resume-section"
+style="padding-top:150px;">
+
+<h2>Login</h2>
+
+<div class="resume-box">
+
+<form id="loginForm">
+
+<input
+type="email"
+id="loginEmail"
+placeholder="Email"
+required>
+
+<br><br>
+
+<input
+type="password"
+id="loginPassword"
+placeholder="Password"
+required>
+
+<br></br>
+
+<button type="submit">
+
+Login
+
+</button>
+
+</form>
+
+</div>
+
+</section>
+
+<script>
+
+document
+.getElementById("loginForm")
+.addEventListener("submit",(e)=>{
+
+e.preventDefault();
+
+const email =
+document
+.getElementById("loginEmail")
+.value;
+
+const password =
+document
+.getElementById("loginPassword")
+.value;
+
+const user =
+JSON.parse(
+localStorage.getItem("user")
+);
+
+if(
+user &&
+user.email === email &&
+user.password === password
+){
+
+sessionStorage.setItem(
+"loggedIn",
+"true"
+);
+
+sessionStorage.setItem(
+"loggedInUser",
+JSON.stringify(user)
+);
+
+alert(
+"Login Successful"
+);
+
+window.location.href =
+"dashboard.html";
+
+}
+
+else{
+
+alert(
+"Invalid Email Or Password"
+);
+
+}
+
+});
+
+function login() {
+
+  let email = document.getElementById("email").value;
+  let password = document.getElementById("password").value;
+
+  let users = JSON.parse(localStorage.getItem("users")) || [];
+
+  let foundUser = users.find(user =>
+    user.email === email && user.password === password
+  );
+
+  if (foundUser) {
+
+    sessionStorage.setItem("loggedInUser", JSON.stringify({
+      name: foundUser.name,
+      email: foundUser.email
+    }));
+
+    alert("Login successful");
+
+    window.location.href = "dashboard.html";
+
+  } else {
+    alert("Invalid credentials");
+  }
+}
+
+</script>
+
+<script src="script.js"></script>
+
+</body>
+
+</html>

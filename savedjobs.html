@@ -1,0 +1,229 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+
+<meta charset="UTF-8">
+
+<meta name="viewport"
+content="width=device-width, initial-scale=1.0">
+
+<title>Saved Jobs</title>
+
+<script src="https://cdn.tailwindcss.com"></script>
+
+<link rel="stylesheet"
+href="style.css">
+
+</head>
+
+<body>
+
+<header class="navbar">
+
+<div class="logo">
+JOB PORTAL
+</div>
+
+<nav class="nav-links">
+
+<a href="index.html">Home</a>
+
+<a href="dashboard.html">Dashboard</a>
+
+<button id="themeToggle">
+🌙
+</button>
+
+</nav>
+
+</header>
+
+<section
+class="jobs-section"
+style="padding-top:150px;">
+
+<h2>Saved Jobs</h2>
+
+<button
+id="deleteAllBtn"
+class="save-btn"
+style="max-width:250px;margin:20px auto;display:none;">
+
+🗑 Delete All Jobs
+
+</button>
+
+<div
+class="saved-jobs-grid"
+id="savedJobsContainer">
+
+</div>
+
+</section>
+
+<script>
+
+let savedJobs = JSON.parse(localStorage.getItem("savedJobs")) || [];
+
+function syncSavedJobs() {
+  localStorage.setItem("savedJobs", JSON.stringify(savedJobs));
+}
+
+const container =
+document.getElementById(
+"savedJobsContainer"
+);
+
+const deleteAllBtn =
+document.getElementById(
+"deleteAllBtn"
+);
+
+function displayJobs(){
+
+    if(savedJobs.length === 0){
+
+deleteAllBtn.style.display =
+"none";
+
+}
+else{
+
+deleteAllBtn.style.display =
+"block";
+
+}
+
+container.innerHTML = "";
+
+if(savedJobs.length === 0){
+
+container.innerHTML = `
+
+<div class="job-card empty-card">
+
+<h3>No Saved Jobs</h3>
+
+<p>
+Save jobs from the website
+to see them here.
+</p>
+
+</div>
+
+`;
+
+return;
+
+}
+
+savedJobs.forEach((job,index)=>{
+
+container.innerHTML += `
+
+<div class="job-card">
+
+<h3>${job.title}</h3>
+
+<p>${job.company}</p>
+
+<p>${job.salary}</p>
+
+<p>${job.location}</p>
+
+<button class="apply-btn">
+
+Apply Now
+
+</button>
+
+<button
+class="save-btn delete-btn"
+data-index="${index}">
+
+🗑 Delete
+
+</button>
+
+</div>
+
+`;
+
+});
+
+attachDeleteEvents();
+
+}
+
+function attachDeleteEvents(){
+
+const deleteButtons =
+document.querySelectorAll(
+".delete-btn"
+);
+
+deleteButtons.forEach(button=>{
+
+button.addEventListener("click",()=>{
+
+const index =
+button.dataset.index;
+
+savedJobs.splice(index,1);
+
+localStorage.setItem(
+"savedJobs",
+JSON.stringify(savedJobs)
+);
+
+displayJobs();
+
+});
+
+});
+
+}
+
+displayJobs();
+
+/* DELETE ALL JOBS */
+
+document
+.getElementById("deleteAllBtn")
+.addEventListener("click",()=>{
+
+if(savedJobs.length===0){
+
+alert("No Saved Jobs");
+
+return;
+
+}
+
+if(
+confirm(
+"Delete All Saved Jobs?"
+)
+){
+
+savedJobs=[];
+
+localStorage.setItem(
+"savedJobs",
+JSON.stringify(savedJobs)
+);
+
+displayJobs();
+
+}
+
+});
+
+</script>
+
+<script src="script.js"></script>
+
+</body>
+
+</html>
